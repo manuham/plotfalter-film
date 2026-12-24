@@ -229,9 +229,9 @@ def pfront(x,y,s,rot):
  txt('Gardasee',250,270,92,'FFFFFF','serif',sh=.4);end()
 @shot(124)
 def s124():
- cam(1.0,1.1,(0,-40));sundesk();T=G.s;U=((.45,.75,-190),(1.45,1.7,-40),(4.15,1.75,130));u=[sat((T-a)/d) for a,d,_ in U];i=2 if T>3.6 else 1 if T>1.32 else 0;o=ease((T-6.1)/.8);s=1.22;R=-3
- W_=(200,480,500)[i];X,Y=-510+W_*u[i],U[i][2]-14;w=0<u[i]<1;px=880+s*(X*cos(R*pi/180)-Y*sin(R*pi/180));py=530+s*(X*sin(R*pi/180)+Y*cos(R*pi/180))+8*sin(T*24)*w
- pa=ease((T-3.15)/.35)*(1-ease((T-3.65)/.45));px+=70*pa+520*o;py+=70*pa+460*o
+ cam(1.0,1.1,(0,-40));sundesk();T=G.s;U=((.45,.75,-190),(1.45,1.7,-40),(4.15,1.75,130));u=[sat((T-a)/d) for a,d,_ in U];o=ease((T-6.1)/.8);s=1.22;R=-3   # between two lines the hand is lifted and travels
+ P_=[(-510+(200,480,500)[j]*u[j],U[j][2]-14) for j in range(3)];m1=ease((T-1.2)/.25);m2=ease((T-3.55)/.6);X=lerp(lerp(P_[0][0],P_[1][0],m1),P_[2][0],m2);Y=lerp(lerp(P_[0][1],P_[1][1],m1),P_[2][1],m2)-26*sin(pi*m1)-34*sin(pi*m2);w=any(0<v<1 for v in u);px=880+s*(X*cos(R*pi/180)-Y*sin(R*pi/180));py=530+s*(X*sin(R*pi/180)+Y*cos(R*pi/180))+8*sin(T*24)*w
+ pa=ease((T-3.15)/.35)*(1-m2);px+=70*pa+520*o;py+=70*pa+460*o
  with L1():
   pcard(880,530,s,R,[u[0]*(200/590) if u[0]<1 else 1,u[1]*(500/590) if u[1]<1 else 1,u[2]*(520/590) if u[2]<1 else 1])
   if o<1:penhand(px,py,who='charlotte')
@@ -326,8 +326,8 @@ def s134():
   vol(sm([(800,30),(980,92),(1160,30),(1120,-10),(980,30),(840,-10)]),'3A2A38',12,9);op=sm([(1000,90),(1190,60),(1290,200),(1300,700),(1270,1240,0),(960,1240,0),(950,560)]);vol(op,'4E3444',26,19);[line([(1000+k*60,100+k*8),(980+k*66,1240)],'5E4254',4,.5) for k in range(5)]
   vol(pl([(1190,40),(1330,110),(1400,520),(1330,640),(1300,560),(1290,300)]),'8E6A4C',16,12);vol(pl([(820,20),(690,90),(640,470),(720,560),(760,470),(740,400),(900,640),(950,560)]),'8E6A4C',16,12);vol(rr(1010,560,240,22,6),'1E1220',3,2)
   with at(520,960,1,-6):shadow(6,10,130,60,.4,10);vol(rr(-130,-56,260,112,8),'F0C24A',8,6);txt('POLIZEI',0,-6,46,'2A2438','sansb');lb(-100,14,200,2,20,'6A5426')
- still('tweedj2',1,jk);T=G.s;k=ease((T-.2)/.6);u=act(1.0,2.9,.03,.01);px,py=1122,lerp(720,400,u);wx,wy=px+128,py-128
- h=('police',wx+640,wy-900,lerp(wx+300,wx,k),lerp(wy-420,wy,k),'sheet',1.3,118);kw=dict(grab=(70,10),fl=-1)
+ still('tweedj2',1,jk);T=G.s;k=ease((T-.1)/.75);u=act(1.0,2.9,.03,.01);px,py=1122,lerp(720,400,u);wx,wy=px+128,py-128
+ h=('police',wx+640+420*(1-k),wy-900-620*(1-k),lerp(wx+560,wx,k),lerp(wy-830,wy,k),'sheet',1.3,118);kw=dict(grab=(70,10),fl=-1)
  with L1():
   k>0 and reach(*h,**kw)
   with clip(rr(700,-400,900,972,0)):

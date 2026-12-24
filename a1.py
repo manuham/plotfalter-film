@@ -141,11 +141,11 @@ def s7():
 @shot(8)
 def s8():
  cam(1.02,1.08);club('friends');p=act(0,.7);late=e(.38,.62);hx,hy=960+6*sin(G.T*4),400
- bx,jx=lerp(480,620,p),lerp(1500,1395,p);pat=abs(sin(G.s*5.2))*sat(G.s-.7)
+ bx,jx=lerp(545,620,p),lerp(1500,1395,p);pat=abs(sin(G.s*5.2))*sat(G.s-.7)
  B=F('billy',bx,322,.76,1.5,1.2,3,see=(hx,hy),talk=.8,yaw=.6,lean=3,hide='R');J=F('josh',jx,316,.76,-1.5,1.1,-3,see=(hx,hy),yaw=-.6,lean=-3,hide='L')
- if p>.5:A(B,'R',1100,618,'drape',66,free=1,grab=(60,0))
+ A(B,'R',1100,618,'drape',66,free=1,grab=(60,0))
  F('hans',hx,hy,.76,turn(.42,-1,.9),.15+1.0*late,2*sin(G.T*3),scarf=True,shrug=.6*late,nod=-.1)
- if p>.5:OH(B,'R',1100,618,'drape',66,free=1,grab=(60,0))
+ OH(B,'R',1100,618,'drape',66,free=1,grab=(60,0))
  A(J,'L',1190-24*pat,790,'flat',186,free=1)
 @shot(9)
 def s9():

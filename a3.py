@@ -204,9 +204,9 @@ def s68():
 def slot(k,r):return -150+k*226+103,-120+r*204+120
 @shot(69)
 def s69():
- cam(1.02,1.10,(0,30),(0,10));postwall();dark(.12);sx,sy=slot(6,2);q=e(.35,.6)
+ cam(1.02,1.10,(0,30),(0,10));postwall();dark(.12);sx,sy=slot(5,3);q=e(.35,.6)   # the still empty hole where the second letter lies in 70
  with L1(.8):glow(sx,sy,190,'FFD98A',.35*q);line(rr(sx-104,sy-122,208,186,8),gold,6,.75*q,1)
- u=e(.12,.3)*(1-e(.42,.5))+e(.55,.66);F('charlotte',520,430+2*sin(G.T*1.3),.96,lerp(.6,1.5,u),-.25,0,brow=-.2,gaze=(lerp(.2,.75,u),lerp(.1,-.1,u)),yaw=.45,lean=1+1.5*u)
+ u=e(.12,.3)*(1-e(.42,.5))+e(.55,.66);F('charlotte',520,430+2*sin(G.T*1.3),.96,lerp(.6,1.5,u),-.25,0,brow=-.2,gaze=(lerp(.2,.75,u),lerp(.1,.3,u)),yaw=.45,lean=1+1.5*u)
  cap('Vor Hans’ Ankunft',e(.03,.12)*(1-e(.88,1)),x=1330,y=870,size=72)
 PX,PY=120,40
 @shot(70)

@@ -134,7 +134,7 @@ def s37():
  cam(1,1.08);desk('3E3A54',500,200)
  with L1():
   idcard(960,560,1.05,-5+2*G.t,0);lb(-140,-120,420,1,30);txt('Hans Stichler',190,20,92,ink,'serif',e(.12,.34));line([(-130,52),(500,52)],'8FA2AE',3);lb(-130,110,560,3,40);idend()
-  k=e(.12,.34);u=e(.40,.62);reach('hans',2150,1420,lerp(1010,1560,k)+640*u,lerp(620,565,k)+560*u,'point' if u<.01 else 'relax',1.25,None,grab=PT) if .02<G.t<.95 else None
+  k=e(.12,.34);u=e(.40,.62);reach('hans',2150,1420,lerp(1010,1560,k)+640*u,lerp(620,565,k)+560*u,'point' if u<.01 else 'relax',1.25,None,grab=PT) if G.t<.95 else None
 def boxg(f,side,x,y,rot=None,**k):
  A(f,side,x,y,'fist',rot if rot is not None else (-60 if side=='L' else -120),item=(lambda:glove(66,0,.86,90)) if 0 else None,**k)
 @shot(38)
