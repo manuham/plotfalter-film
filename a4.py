@@ -156,18 +156,19 @@ def cloth(x,y,s,rot,t=0,f=0):
    p=sm([(-84,-34),(-40,-66),(20,-60),(66,-44),(88,0),(70,60),(98,118),(40,100),(16,142),(-22,98),(-74,122),(-66,58),(-96,16)]);shadow(8,40,96,90,.35,14);vol(p,'E4DCCB',14,10)
   else:
    p=sm([(-88,-10),(-52,-30),(-6,-16),(44,-34),(86,-6),(72,60),(96,122),(38,104),(14,146),(-24,100),(-76,126),(-66,58)]);vol(p,'F6F0E4',16,11);folds([[(-60,8),(-34,54),(-52,104)],[(0,2),(8,60),(-4,110)],[(56,0),(44,54),(64,100)]],'F6F0E4',.5,6)
+def grab_(g):
+ # fingers from loose (0) to closed (1) -> pose 'grab88'
+ a_,b_=POSE['relax'],POSE['wrap'];POSE['grab88']=([lerp(p,q,g) for p,q in zip(a_[0],b_[0])],[lerp(p,q,g) for p,q in zip(a_[1],b_[1])],*[lerp(p,q,g) for p,q in zip(a_[2:],b_[2:])])
 @shot(88)
 def s88():
- # napkin over the hand, closes round the bottle, lifts it; the bottle's cap still looks out of the cloth
- cam(1.06,1.0,(20,0));party('fl');pfloor();T=G.s;d=ease((T-.10)/.62);g=ease((T-.74)/.34);u=ease((T-1.14)/.95);X,Y=1078,892
- vx,vy,vr=lerp(X,1000,u),lerp(Y,120,u),lerp(450,370,u);hx,hy=lerp(1330,X+6,d),lerp(330,Y,d)
- if u>0:hx,hy=vx,vy
- rc=lerp(20,0,g)+(vr-360 if u>0 else 0)*.0
+ # the hand comes from above with the napkin under its palm, the fingers close round the bottle, all three lift as one
+ cam(1.06,1.0,(20,0));party('fl');pfloor();T=G.s;d=ease((T-.10)/.62);g=ease((T-.70)/.34);u=ease((T-1.14)/.95);X,Y=1078,892
+ vx,vy=lerp(X,1010,u),lerp(Y,150,u);hx,hy=(lerp(1300,X,d),lerp(330,Y,d)) if u<=0 else (vx,vy);tl=-12*u+7*(1-d);sw=6*sin((T-1.2)*7)*u*(1-u)*2
+ grab_(g)
  with L1():
-  shadow(lerp(1330,X,d) if u<=0 else vx,962,150*(1-.6*u),18,.5*(1-u));kw=dict(grab=(104,0),fl=1);h=('hansBow',1750,hy-1120,hx,hy+lerp(-40,10,g),'wrap' if g>.4 else 'hold',1.5,lerp(150,172,g))
-  if g>.05 or d>.9:
-   cloth(hx,hy+4,lerp(1.25,1.35,g),rc);reach(*h,**kw);vial(vx,vy,1.35,vr,.08,0);cloth(hx,hy+10,lerp(1.25,1.35,g),rc,f=1);reach(*h,part='fing',**kw)
-  else:vial(X,Y,1.35,450,.08,0);cloth(hx,hy+4,1.25,rc);reach(*h,**kw);cloth(hx,hy+10,1.25,rc,f=1)
+  shadow(lerp(X,vx,u),962,150*(1-.35*u),18,.55*(1-.8*u));vial(vx,vy,1.35,450+(tl if u>0 else 0),.08,0)
+  if u<=0:shadow(hx,962,120*d,16,.25*d*(1-g))
+  cloth(hx,hy+4,1.3,tl+sw);cloth(hx,hy+10,1.3,tl+sw,f=1);reach('hansBow',hx+500,hy-1110,hx,hy-10,'grab88',1.5,112+tl,fl=-1,grab=(96,0))
 def pocket(fn_in,lower=0):
  # jacket close: what fn_in draws goes behind the pocket edge
  party();mood((-.7,-.7),'FFC98A','0E0C28',.5)
@@ -189,9 +190,9 @@ def pocket(fn_in,lower=0):
 def s89():
  cam(1,1.08);T=G.s
  def fn():
-  y=lerp(250,800,act(.05,.85,.04,.0));r=ease((T-.95)/.5);kw=dict(grab=(104,0),fl=1);hy=lerp(y,130,r);h=('hansBow',1830,hy-1150,1190,hy+10,'wrap' if r<.15 else 'hold',1.5,172)
-  if r<=0:cloth(1190,y+4,1.35,0);reach(*h,**kw);vial(1190,y,1.35,8,.08,0);cloth(1190,y+10,1.35,0,f=1);reach(*h,part='fing',**kw)
-  else:cloth(1190,800,1.35,0);vial(1190,796,1.35,8,.08,0);reach(*h,**kw)
+  # same grip as in 88: down into the pocket, let go in there, the empty hand comes out again
+  y=lerp(250,800,act(.05,.85,.04,.0));r=ease((T-.95)/.5);hy=lerp(y,130,r);tl=-12;grab_(1-ease((T-.80)/.2));h=('hansBow',1190+500,hy-1110,1190,hy-10,'grab88',1.5,112+tl)
+  yy=y if r<=0 else 800;vial(1190,yy,1.35,450+tl,.08,0);cloth(1190,yy+4,1.3,tl);cloth(1190,yy+10,1.3,tl,f=1);reach(*h,fl=-1,grab=(96,0))
  pocket(fn)
 @shot(93)
 def s93():
